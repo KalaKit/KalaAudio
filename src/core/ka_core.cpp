@@ -37,7 +37,7 @@ namespace KalaAudio::Core
 	u32 KalaAudioCore::GetGlobalID() { return globalID; }
 	void KalaAudioCore::SetGlobalID(u32 newID) { globalID = newID; }
 
-    path KalaAudioCore::GetExePath()
+	path KalaAudioCore::GetExePath()
 	{
 		if (!exePath.empty()) return exePath;
 
@@ -90,11 +90,11 @@ namespace KalaAudio::Core
 		externalHandler = std::move(newExternalHandler);
 	}
 
-    void KalaAudioCore::ForceClose(
-        string_view title,
-        string_view reason,
-        const source_location& location)
-    {
+	void KalaAudioCore::ForceClose(
+		string_view title,
+		string_view reason,
+		const source_location& location)
+	{
 		if (externalHandler) externalHandler(string(title), string(reason), location);
 		else
 		{
@@ -104,12 +104,12 @@ namespace KalaAudio::Core
 				"\n================\n",
 				true);
 
-            string reasonStr = string(reason);
-            reasonStr 
-                += "\n\nfile: " + string(location.file_name())
-                + "\nfunction: " + string(location.function_name())
-                + "\nline: " + to_string(location.line())
-                + "\ncolumn: " + to_string(location.column());
+			string reasonStr = string(reason);
+			reasonStr 
+				+= "\n\nfile: " + string(location.file_name())
+				+ "\nfunction: " + string(location.function_name())
+				+ "\nline: " + to_string(location.line())
+				+ "\ncolumn: " + to_string(location.column());
 
 			Log::Print(
 				reasonStr,
@@ -127,6 +127,6 @@ namespace KalaAudio::Core
 #endif
 		}
 
-        _Exit(1);
-    }
+		_Exit(1);
+	}
 }
